@@ -34,7 +34,11 @@ def transform_text(text):
 
 tfidf = pickle.load(open('vectorizer.pkl','rb'))
 model = pickle.load(open('model.pkl','rb'))
-
+if not hasattr(tfidf._tfidf, 'idf_') and hasattr(tfidf._tfidf, '_idf_diag'):
+    try:
+        tfidf._tfidf.idf_ = tfidf._tfidf._idf_diag.diagonal()
+    except AttributeError:
+        pass
 st.title("Email/SMS Spam Classifier")
 
 input_sms = st.text_area("Enter the message")

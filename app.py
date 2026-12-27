@@ -14,8 +14,8 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# 👇 Apna naam yahan likho (ya sidebar me bhi badal sakte ho)
-AUTHOR_NAME = "Your Name"
+# 👇 Set your name here (or change it live from the sidebar)
+AUTHOR_NAME = "Sunil Thakur"
 if "author_name" not in st.session_state:
     st.session_state.author_name = AUTHOR_NAME
 
@@ -128,7 +128,7 @@ with c3:
 
 if predict:
     if not input_sms.strip():
-        st.warning("Pehle ek message type karo ya sample dabao.")
+        st.warning("Please enter a message or click one of the sample buttons above.")
     else:
         transformed_sms = transform_text(input_sms)
         vector_input = tfidf.transform([transformed_sms])
@@ -144,9 +144,9 @@ if predict:
             confidence = None
 
         if is_spam:
-            st.error("🚨 **Spam** — Ye message suspicious lagta hai, links ya OTP share na karein.")
+            st.error("🚨 **Spam** — This message looks suspicious. Avoid clicking links or sharing OTPs.")
         else:
-            st.success("✅ **Not Spam** — Ye message normal lagta hai.")
+            st.success("✅ **Not Spam** — This message looks genuine.")
 
         if confidence is not None:
             st.caption(f"Confidence: **{confidence:.1f}%** · Spam risk: **{spam_prob:.1f}%**")
@@ -158,4 +158,4 @@ st.markdown(
 )
 
 with st.sidebar:
-    st.text_input("✍️ Apna naam likho", key="author_name", placeholder="Your name")
+    st.text_input("✍️ Enter your name", key="author_name", placeholder="Your name")
